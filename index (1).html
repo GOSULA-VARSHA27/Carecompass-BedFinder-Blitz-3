@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CareCompass – Find an ICU bed fast</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="script.js">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="sw.js">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand"><span class="logo">+</span> CareCompass <small>Hyderabad emergency bed finder</small></div>
+  <a class="sos" href="tel:108" aria-label="Call 108 ambulance">📞 Call 108 Ambulance</a>
+</header>
+
+<main>
+  <section class="panel" aria-label="Your location">
+    <h2>1. Where are you?</h2>
+    <form id="locForm" class="row">
+      <input id="locInput" type="text" placeholder="Type area or address, e.g. Gachibowli" aria-label="Location">
+      <button type="submit" class="btn dark">Search location</button>
+      <button type="button" id="gpsBtn" class="btn">📍 Use my GPS</button>
+    </form>
+    <div class="row">
+      <label for="areaSel">Simulate city location:</label>
+      <select id="areaSel"></select>
+      <a id="gmapsLoc" class="btn" target="_blank" rel="noopener">View my location in Google Maps</a>
+    </div>
+    <p id="locMsg" class="muted" role="status"></p>
+  </section>
+
+  <section class="panel" aria-label="Filters">
+    <h2>2. What do you need?</h2>
+    <div id="pills" class="pills"></div>
+    <div class="row">
+      <label for="radiusSel">Within:</label>
+      <select id="radiusSel">
+        <option value="5">5 km</option><option value="10" selected>10 km</option>
+        <option value="20">20 km</option><option value="999">Any distance</option>
+      </select>
+      <label for="trafficSel">Traffic:</label>
+      <select id="trafficSel">
+        <option value="1">Light</option><option value="1.6" selected>Moderate</option><option value="2.4">Heavy</option>
+      </select>
+    </div>
+  </section>
+
+  <section class="split">
+    <div>
+      <h2 id="count">Hospitals</h2>
+      <div id="list" class="list"></div>
+    </div>
+    <aside class="mapwrap">
+      <div id="map" aria-label="Hospital map"></div>
+      <p class="muted">Pins: green = beds available, amber = busy, red = full / divert.</p>
+    </aside>
+  </section>
+
+  <section class="panel admin" aria-label="Administrator console">
+    <h2>Hospital staff console</h2>
+    <div id="adminLogin" class="row">
+      <input id="pin" type="password" placeholder="Staff PIN (demo: 1234)" aria-label="Staff PIN">
+      <button id="pinBtn" class="btn dark">Unlock</button>
+    </div>
+    <div id="adminBody" hidden>
+      <div class="row"><select id="adminHosp" aria-label="Hospital"></select>
+      <button id="lockBtn" class="btn">Lock</button></div>
+      <div id="adminBeds" class="adminbeds"></div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" role="alert"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
